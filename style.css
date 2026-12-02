@@ -1,0 +1,137 @@
+/* ==========================================================
+   THÈMES
+   Chaque thème redéfinit les mêmes variables.
+   Pour ajouter un thème :
+     1. copier un bloc [data-theme="..."] ci-dessous et changer les valeurs ;
+     2. l'ajouter à la liste THEMES dans index.html (nom + style de carte).
+   ========================================================== */
+
+/* Antique */
+[data-theme="antique"] {
+  --fond: white;
+  --texte: black;
+  --accent: black;
+  --filet: #999;
+  --police: "IM Fell English", serif;
+  --police-titre: "IM Fell English SC", serif;
+  --titre-transform: none;
+  --titre-espacement: normal;
+  --carte-arrondi: 0;
+  --carte-ombre: none;
+  --bouton-fond: white;
+  --bouton-texte: black;
+  --bouton-bordure: 1px solid black;
+  --bouton-arrondi: 0;
+}
+
+/* Moderne (thème par défaut : s'applique aussi si aucun data-theme n'est défini) */
+:root:not([data-theme]),
+[data-theme="moderne"] {
+  --fond: #f6f7f9;
+  --texte: #1f2933;
+  --accent: #2563eb;
+  --filet: #d9dde3;
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-titre: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --titre-transform: uppercase;
+  --titre-espacement: 0.08em;
+  --carte-arrondi: 12px;
+  --carte-ombre: 0 4px 16px rgb(0 0 0 / 0.08);
+  --bouton-fond: #1f2933;
+  --bouton-texte: white;
+  --bouton-bordure: none;
+  --bouton-arrondi: 999px;
+}
+
+/* ==========================================================
+   MISE EN PAGE (commune à tous les thèmes)
+   ========================================================== */
+
+html {
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+}
+
+h1 {
+  text-align: center;
+  font-family: var(--police-titre);
+  text-transform: var(--titre-transform);
+  letter-spacing: var(--titre-espacement);
+}
+
+h2 {
+  text-align: center;
+}
+
+h3 {
+  color: var(--accent);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--filet);
+}
+
+.cv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.carte {
+  min-height: 520px;
+  width: 100%;
+  border-radius: var(--carte-arrondi);
+  box-shadow: var(--carte-ombre);
+  overflow: hidden;
+}
+
+.lieu {
+  cursor: pointer;
+}
+
+.lieu:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.outils {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bouton {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+  background: var(--bouton-fond);
+  color: var(--bouton-texte);
+  border: var(--bouton-bordure);
+  border-radius: var(--bouton-arrondi);
+}
+
+@media (max-width: 768px) {
+  .cv-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .carte {
+    min-height: 320px;
+  }
+
+  .outils {
+    position: static;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+/*
+TODO
+- Ajouter un placeholder de carte (html et css)
+*/

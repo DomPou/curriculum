@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr" data-theme="moderne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="titre-page">CV - Dominic Poulin</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+  </head>
+  <body>
+    <div class="outils">
+      <button id="bouton-langue" class="bouton" type="button">
+        Langue : Français
+      </button>
+      <button id="bouton-style" class="bouton" type="button">
+        Style : Moderne
+      </button>
+    </div>
+    <h1>Curriculum Vitae</h1>
+    <h2>Dominic Poulin</h2>
+    <main class="cv-layout">
+      <div class="cv">
+        <div class="profil">
+          <h3 data-i18n="titre-profil">Profil</h3>
+          <p data-i18n="profil">
+            Professionnel en systèmes d’information géographique (SIG) avec
+            plus de 10 ans d’expérience en analyse, développement et gestion de
+            données spatiales. Expert en conception de solutions géomatiques,
+            automatisation des processus et déploiement de plateformes web de
+            diffusion de données. Reconnu pour sa capacité à collaborer avec des
+            équipes multidisciplinaires et à livrer des solutions adaptées aux
+            besoins des clients.
+          </p>
+        </div>
+        <hr />
+        <div class="experience">
+          <h3 data-i18n="titre-experience">Expérience Professionnelle</h3>
+          <ul>
+            <!-- data-bbox = ouest,sud,est,nord (WGS84) -->
+            <!-- TODO: ajuster chaque emprise à la région de travail réelle -->
+            <li data-i18n="fujitsu" data-bbox="-74.35,45.21,-73.25,45.80">
+              Développeur en solution géomatique, Fujitsu Canada (2025 -
+              Présent)
+            </li>
+            <li data-i18n="transitions" data-bbox="-71.55,46.73,-71.13,46.98">
+              Analyste fonctionnel SIG intermédiaire, Transitions Services
+              Conseils (2024 - 2025)
+            </li>
+            <li data-i18n="ghgsat" data-bbox="-180,-60,180,75">
+              Développeur en géomatique, GHGSat (2021 - 2024)
+            </li>
+            <li data-i18n="effigis" data-bbox="-73.98,45.40,-73.47,45.71">
+              Analyste en géomatique, Effigis GeoSolutions (2019 - 2021)
+            </li>
+            <li data-i18n="sentier" data-bbox="-141.00,41.68,-52.62,70.00">
+              Analyste en géomatique, Sentier Transcanadien (2015 - 2019)
+            </li>
+            <li
+              data-i18n="cdeccn"
+              data-bbox="-73.645,45.522,-73.585,45.585"
+            >
+              Stagiaire en analyse socioéconomique, CDEC Centre-Nord (2014)
+            </li>
+            <li
+              data-i18n="cdeccdnndg"
+              data-bbox="-73.668,45.457,-73.598,45.513"
+            >
+              Stagiaire en analyse socioéconomique, CDEC
+              Côte-des-Neiges/Notre-Dame-de-Grâce (2013 - 2014)
+            </li>
+          </ul>
+        </div>
+        <hr />
+        <div class="education">
+          <h3 data-i18n="titre-education">Éducation</h3>
+          <ul>
+            <li data-i18n="msc" data-bbox="-73.6245,45.4975,-73.6045,45.5065">
+              M. Sc. en Géographie, Université de Montréal (2012 - 2014)
+            </li>
+            <li data-i18n="bac" data-bbox="-73.6245,45.4975,-73.6045,45.5065">
+              Baccalauréat en Géographie environnementale, Université de
+              Montréal (2009 - 2013)
+            </li>
+          </ul>
+        </div>
+        <div class="competences">
+          <h3 data-i18n="titre-competences">Compétences</h3>
+          <ul>
+            <li>Python</li>
+            <li>SQL, PostgreSQL</li>
+            <li>HTML, CSS, JavaScript</li>
+            <li>React, Node.js</li>
+          </ul>
+        </div>
+      </div>
+      <div id="map" class="carte"></div>
+    </main>
+    <hr />
+    <script>
+      /* ======================================================
+         LANGUES
+         Le texte français est écrit directement dans le HTML ci-dessus
+         (attribut data-i18n) : c'est la référence.
+         Pour ajouter une langue : une entrée dans LANGUES,
+         puis un bloc dans TRADUCTIONS avec les mêmes clés que "en".
+         ====================================================== */
+      const LANGUES = [
+        { code: "fr", nom: "Français" },
+        { code: "en", nom: "English" },
+      ];
+
+      const TRADUCTIONS = {
+        en: {
+          "titre-page": "Resume - Dominic Poulin",
+          "titre-profil": "Profile",
+          profil:
+            "Geographic information systems (GIS) professional with over 10 years of experience in spatial data analysis, development and management. Expert in designing geomatics solutions, automating processes and deploying web platforms for data dissemination. Recognized for the ability to collaborate with multidisciplinary teams and deliver solutions tailored to client needs.",
+          "titre-education": "Education",
+          msc: "M.Sc. in Geography, Université de Montréal (2012 - 2014)",
+          bac: "B.Sc. in Environmental Geography, Université de Montréal (2009 - 2013)",
+          "titre-experience": "Professional Experience",
+          fujitsu:
+            "Geomatics Solutions Developer, Fujitsu Canada (2025 - Present)",
+          transitions:
+            "Intermediate GIS Functional Analyst, Transitions Services Conseils (2024 - 2025)",
+          ghgsat: "GIS Developer, GHGSat (2021 - 2024)",
+          effigis: "Geomatics Analyst, Effigis GeoSolutions (2019 - 2021)",
+          sentier: "Geomatics Analyst, Trans Canada Trail (2015 - 2019)",
+          "titre-competences": "Skills",
+          cdeccn: "Socioeconomic Analysis Intern, CDEC Centre-Nord (2014)",
+          cdeccdnndg:
+            "Socioeconomic Analysis Intern, CDEC Côte-des-Neiges/Notre-Dame-de-Grâce (2013 - 2014)",
+        },
+      };
+
+      // Textes générés par le script (boutons), pour chaque langue.
+      const INTERFACE = {
+        fr: { style: "Style : ", langue: "Langue : " },
+        en: { style: "Style: ", langue: "Language: " },
+      };
+
+      // Le français est lu une fois dans le HTML.
+      TRADUCTIONS.fr = {};
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        TRADUCTIONS.fr[el.dataset.i18n] = el.textContent
+          .replace(/\s+/g, " ")
+          .trim();
+      });
+
+      /* ======================================================
+         THÈMES
+         Pour en ajouter un : une entrée ici
+         + un bloc [data-theme="..."] dans style.css.
+         ====================================================== */
+      const THEMES = [
+        {
+          id: "antique",
+          nom: { fr: "Antique", en: "Antique" },
+          carte: "https://tiles.openfreemap.org/styles/liberty",
+        },
+        {
+          id: "moderne",
+          nom: { fr: "Moderne", en: "Modern" },
+          carte: "https://tiles.openfreemap.org/styles/positron",
+        },
+      ];
+
+      // Thème affiché à la première visite (avant tout choix du visiteur).
+      const THEME_PAR_DEFAUT = "moderne";
+
+      const boutonStyle = document.getElementById("bouton-style");
+      const boutonLangue = document.getElementById("bouton-langue");
+
+      const lireMemoire = (cle) => {
+        try {
+          return localStorage.getItem(cle);
+        } catch {
+          return null;
+        }
+      };
+      const ecrireMemoire = (cle, valeur) => {
+        try {
+          localStorage.setItem(cle, valeur);
+        } catch {}
+      };
+
+      // Langue : choix mémorisé, sinon la première langue du navigateur
+      // qu'on supporte, sinon l'anglais.
+      function langueInitiale() {
+        const memorisee = LANGUES.find((l) => l.code === lireMemoire("langue"));
+        if (memorisee) return memorisee;
+        for (const pref of navigator.languages || [navigator.language]) {
+          const code = (pref || "").slice(0, 2).toLowerCase();
+          const trouvee = LANGUES.find((l) => l.code === code);
+          if (trouvee) return trouvee;
+        }
+        return LANGUES.find((l) => l.code === "en");
+      }
+
+      let langueActuelle = langueInitiale();
+      let themeActuel =
+        THEMES.find((t) => t.id === lireMemoire("theme")) ||
+        THEMES.find((t) => t.id === THEME_PAR_DEFAUT);
+
+      const langueSuivante = () =>
+        LANGUES[(LANGUES.indexOf(langueActuelle) + 1) % LANGUES.length];
+
+      function majBoutons() {
+        const code = langueActuelle.code;
+        boutonStyle.textContent = INTERFACE[code].style + themeActuel.nom[code];
+        // Les deux boutons affichent ce qui est actif en ce moment.
+        boutonLangue.textContent = INTERFACE[code].langue + langueActuelle.nom;
+      }
+
+      function appliquerLangue(langue) {
+        langueActuelle = langue;
+        document.documentElement.lang = langue.code;
+        const textes = TRADUCTIONS[langue.code];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const texte = textes[el.dataset.i18n];
+          if (texte) el.textContent = texte;
+        });
+        majBoutons();
+        ecrireMemoire("langue", langue.code);
+      }
+
+      function appliquerTheme(theme) {
+        themeActuel = theme;
+        document.documentElement.dataset.theme = theme.id;
+        majBoutons();
+        ecrireMemoire("theme", theme.id);
+      }
+
+      appliquerTheme(themeActuel);
+      appliquerLangue(langueActuelle);
+
+      /* ======================================================
+         CARTE
+         ====================================================== */
+      const lireEmprise = (li) => {
+        const [o, s, e, n] = li.dataset.bbox.split(",").map(Number);
+        return [
+          [o, s],
+          [e, n],
+        ];
+      };
+
+      // Emprise par défaut : l'expérience la plus récente (première de la liste).
+      const plusRecente = document.querySelector(".experience li[data-bbox]");
+
+      const carte = new maplibregl.Map({
+        container: "map",
+        style: themeActuel.carte,
+        bounds: lireEmprise(plusRecente),
+        fitBoundsOptions: { padding: 40 },
+      });
+      carte.addControl(new maplibregl.NavigationControl());
+
+      // Bouton de style : passe au thème suivant (et revient au premier après le dernier).
+      boutonStyle.addEventListener("click", () => {
+        const suivant =
+          THEMES[(THEMES.indexOf(themeActuel) + 1) % THEMES.length];
+        appliquerTheme(suivant);
+        carte.setStyle(suivant.carte);
+      });
+
+      // Bouton de langue : passe à la langue suivante.
+      boutonLangue.addEventListener("click", () => {
+        appliquerLangue(langueSuivante());
+      });
+
+      // Cliquer sur un élément du CV zoome la carte sur son emprise.
+      document.querySelectorAll(".cv li[data-bbox]").forEach((li) => {
+        li.classList.add("lieu");
+        li.addEventListener("click", () => {
+          carte.fitBounds(lireEmprise(li), { padding: 40, maxZoom: 15 });
+        });
+      });
+    </script>
+  </body>
+</html>
