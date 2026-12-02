@@ -48,35 +48,217 @@
           <ul>
             <!-- data-bbox = ouest,sud,est,nord (WGS84) -->
             <!-- TODO: ajuster chaque emprise à la région de travail réelle -->
-            <li data-i18n="fujitsu" data-bbox="-74.35,45.21,-73.25,45.80">
-              Développeur en solution géomatique, Fujitsu Canada (2025 -
-              Présent)
+            <!-- Détails : un <details name="experience"> dans le <li>,
+                 le titre dans <summary data-i18n="...">,
+                 chaque détail avec sa propre clé data-i18n. -->
+            <li data-bbox="-74.35,45.21,-73.25,45.80">
+              <details name="experience">
+                <summary data-i18n="fujitsu">
+                  Développeur en solution géomatique, Fujitsu Canada (2025 -
+                  Présent)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="fujitsu-1">
+                    Architecture, conception et développement d’une plateforme
+                    web de diffusion et analyse statistique de données pour un
+                    partenaire municipal (Experience Builder, Arcade)
+                  </li>
+                  <li data-i18n="fujitsu-2">
+                    Développement de plateformes web de collecte et diffusion de
+                    données pour un partenaire municipal (Field Maps, WebApp
+                    Builder, Arcade)
+                  </li>
+                  <li data-i18n="fujitsu-3">
+                    Développement de services web de diffusion et édition de
+                    données (ArcGIS Portal, ArcGIS Online)
+                  </li>
+                  <li data-i18n="fujitsu-4">
+                    Conception des composants des plateformes en établissant la
+                    liste des requis avec le partenaire et sa clientèle.
+                  </li>
+                  <li data-i18n="fujitsu-5">
+                    Maintien de base de données ArcGIS Enterprise (Esri
+                    Enterprise Geodatabase).
+                  </li>
+                  <li data-i18n="fujitsu-6">
+                    Validation de la qualité via essais fonctionnels et
+                    rédaction de documentation utilisateur.
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li data-i18n="transitions" data-bbox="-71.55,46.73,-71.13,46.98">
-              Analyste fonctionnel SIG intermédiaire, Transitions Services
-              Conseils (2024 - 2025)
+            <li data-bbox="-71.55,46.73,-71.13,46.98">
+              <details name="experience">
+                <summary data-i18n="transitions">
+                  Analyste fonctionnel SIG intermédiaire, Transitions Services
+                  Conseils (2024 - 2025)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="transitions-1">
+                    Développement d’une plateforme web de diffusion de données
+                    pour un partenaire gouvernemental.
+                  </li>
+                  <li data-i18n="transitions-2">
+                    Conception fonctionnelle des composants de la plateforme en
+                    établissant la liste des requis avec le partenaire et sa
+                    clientèle.
+                  </li>
+                  <li data-i18n="transitions-3">
+                    Adaptation et conception des symbologies des couches de
+                    données géomatiques (ArcGIS lyr/lyrx, SLD).
+                  </li>
+                  <li data-i18n="transitions-4">
+                    Maintien de base de données ArcGIS Enterprise (Esri
+                    Enterprise Geodatabase, Oracle).
+                  </li>
+                  <li data-i18n="transitions-5">
+                    Accompagnement d’équipes techniques (ArcGIS Enterprise, SQL,
+                    FME, GeoServer, Angular).
+                  </li>
+                  <li data-i18n="transitions-6">
+                    Validation de la qualité via essais fonctionnels et
+                    rédaction de documentation utilisateur.
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li data-i18n="ghgsat" data-bbox="-180,-60,180,75">
-              Développeur en géomatique, GHGSat (2021 - 2024)
+            <li data-bbox="-180,-60,180,75">
+              <details name="experience">
+                <summary data-i18n="ghgsat">
+                  Développeur en géomatique, GHGSat (2021 - 2024)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="ghgsat-1">
+                    Développement et optimisation d’une plateforme web de
+                    diffusion de données environnementales.
+                  </li>
+                  <li data-i18n="ghgsat-2">
+                    Maintenance et optimisation des bases de données
+                    géospatiales (PostGIS, SQLAlchemy, Alembic, FME Server).
+                  </li>
+                  <li data-i18n="ghgsat-3">
+                    Automatisation ETL quotidienne (Python, PostGIS, Argo
+                    workflows, FME Server).
+                  </li>
+                  <li data-i18n="ghgsat-4">
+                    Optimisation des performances SQL et intégration d’APIs
+                    (Django, GraphQL).
+                  </li>
+                  <li data-i18n="ghgsat-5">
+                    Développement d’outils web pour la consommation des données
+                    (ArcGIS Server, JavaScript, React).
+                  </li>
+                  <li data-i18n="ghgsat-6">
+                    Support technique et collaboration inter-équipes en
+                    méthodologie Agile.
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li data-i18n="effigis" data-bbox="-73.98,45.40,-73.47,45.71">
-              Analyste en géomatique, Effigis GeoSolutions (2019 - 2021)
+            <li data-bbox="-73.98,45.40,-73.47,45.71">
+              <details name="experience">
+                <summary data-i18n="effigis">
+                  Analyste en géomatique, Effigis GeoSolutions (2019 - 2021)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="effigis-1">
+                    Mise en œuvre de procédures automatisées de cartographie
+                    (Python, GDAL, PCI Geomatics, Arcpy).
+                  </li>
+                  <li data-i18n="effigis-2">
+                    Analyse spatiale de données urbaines et intégration de
+                    sources externes (recensement, orthophotos), avec production
+                    de graphiques en Python.
+                  </li>
+                  <li data-i18n="effigis-3">
+                    Identification et analyse des surfaces imperméables à des
+                    fins de taxation.
+                  </li>
+                  <li data-i18n="effigis-4">
+                    Gestion simultanée de plusieurs projets et respect des
+                    délais.
+                  </li>
+                  <li data-i18n="effigis-5">
+                    Développement d’outils d’automatisation des processus,
+                    formation des collègues à leur utilisation et assistance
+                    technique aux utilisateurs.
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li data-i18n="sentier" data-bbox="-141.00,41.68,-52.62,70.00">
-              Analyste en géomatique, Sentier Transcanadien (2015 - 2019)
+            <li data-bbox="-141.00,41.68,-52.62,70.00">
+              <details name="experience">
+                <summary data-i18n="sentier">
+                  Analyste en géomatique, Sentier Transcanadien (2015 - 2019)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="sentier-1">
+                    Collecte de données auprès des partenaires via ArcGIS
+                    Online, WebApp Builder, Survey123.
+                  </li>
+                  <li data-i18n="sentier-2">
+                    Diffusion des données via ArcGIS Portal, ArcGIS Server et
+                    ArcGIS Online.
+                  </li>
+                  <li data-i18n="sentier-3">
+                    Automatisation cartographique (Arcpy, Esri Model Builder).
+                  </li>
+                  <li data-i18n="sentier-4">
+                    Analyse spatiale et conception de cartes thématiques
+                    (population, sols, topographie).
+                  </li>
+                  <li data-i18n="sentier-5">
+                    Élaboration de portraits de clientèle potentielle à partir
+                    des données du recensement (démographie, revenu des
+                    ménages) pour soutenir le démarchage de partenaires locaux
+                    et les activités de financement à travers le Canada.
+                  </li>
+                  <li data-i18n="sentier-6">
+                    Analyses de clientèle potentielle utilisées pour orienter
+                    les investissements dans les tronçons du sentier.
+                  </li>
+                  <li data-i18n="sentier-7">
+                    Production d’un atlas cartographique des projets en cours et
+                    potentiels, incluant des portraits démographiques.
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li
-              data-i18n="cdeccn"
-              data-bbox="-73.645,45.522,-73.585,45.585"
-            >
-              Stagiaire en analyse socioéconomique, CDEC Centre-Nord (2014)
+            <li data-bbox="-73.645,45.522,-73.585,45.585">
+              <details name="experience">
+                <summary data-i18n="cdeccn">
+                  Stagiaire en analyse socioéconomique, CDEC Centre-Nord (2014)
+                </summary>
+                <ul class="details">
+                  <!-- Clé partagée avec la CDEC CDN/NDG (même texte) -->
+                  <li data-i18n="cdec-palee">
+                    Analyse des données et production de graphiques (Python)
+                    pour appuyer la rédaction des plans d’action local pour
+                    l’économie et l’emploi (PALÉE).
+                  </li>
+                </ul>
+              </details>
             </li>
-            <li
-              data-i18n="cdeccdnndg"
-              data-bbox="-73.668,45.457,-73.598,45.513"
-            >
-              Stagiaire en analyse socioéconomique, CDEC
-              Côte-des-Neiges/Notre-Dame-de-Grâce (2013 - 2014)
+            <li data-bbox="-73.668,45.457,-73.598,45.513">
+              <details name="experience">
+                <summary data-i18n="cdeccdnndg">
+                  Stagiaire en analyse socioéconomique, CDEC
+                  Côte-des-Neiges/Notre-Dame-de-Grâce (2013 - 2014)
+                </summary>
+                <ul class="details">
+                  <li data-i18n="cdeccdnndg-1">
+                    Production de portraits socioéconomiques de quartiers
+                    montréalais à partir des données du recensement
+                    (Statistique Canada) et de l’ISQ : démographie, revenu des
+                    ménages, emploi.
+                  </li>
+                  <li data-i18n="cdec-palee">
+                    Analyse des données et production de graphiques (Python)
+                    pour appuyer la rédaction des plans d’action local pour
+                    l’économie et l’emploi (PALÉE).
+                  </li>
+                </ul>
+              </details>
             </li>
           </ul>
         </div>
@@ -94,7 +276,7 @@
           </ul>
         </div>
         <div class="competences">
-          <h3 data-i18n="titre-competences">Compétences</h3>
+          <h3 data-i18n="titre-competences">Compétences techniques</h3>
           <ul>
             <li>Python</li>
             <li>SQL, PostgreSQL</li>
@@ -131,13 +313,75 @@
           "titre-experience": "Professional Experience",
           fujitsu:
             "Geomatics Solutions Developer, Fujitsu Canada (2025 - Present)",
+          "fujitsu-1":
+            "Architecture, design and development of a web platform for statistical data dissemination and analysis for a municipal partner (Experience Builder, Arcade)",
+          "fujitsu-2":
+            "Development of web platforms for data collection and dissemination for a municipal partner (Field Maps, WebApp Builder, Arcade)",
+          "fujitsu-3":
+            "Development of web services for data dissemination and editing (ArcGIS Portal, ArcGIS Online)",
+          "fujitsu-4":
+            "Design of platform components by establishing requirements with the partner and its clients.",
+          "fujitsu-5":
+            "Maintenance of ArcGIS Enterprise databases (Esri Enterprise Geodatabase).",
+          "fujitsu-6":
+            "Quality assurance through functional testing and writing of user documentation.",
           transitions:
             "Intermediate GIS Functional Analyst, Transitions Services Conseils (2024 - 2025)",
+          "transitions-1":
+            "Development of a web platform for data dissemination for a government partner.",
+          "transitions-2":
+            "Functional design of platform components by establishing requirements with the partner and its clients.",
+          "transitions-3":
+            "Adaptation and design of symbology for geospatial data layers (ArcGIS lyr/lyrx, SLD).",
+          "transitions-4":
+            "Maintenance of ArcGIS Enterprise databases (Esri Enterprise Geodatabase, Oracle).",
+          "transitions-5":
+            "Support for technical teams (ArcGIS Enterprise, SQL, FME, GeoServer, Angular).",
+          "transitions-6":
+            "Quality assurance through functional testing and writing of user documentation.",
           ghgsat: "GIS Developer, GHGSat (2021 - 2024)",
+          "ghgsat-1":
+            "Development and optimization of a web platform for environmental data dissemination.",
+          "ghgsat-2":
+            "Maintenance and optimization of geospatial databases (PostGIS, SQLAlchemy, Alembic, FME Server).",
+          "ghgsat-3":
+            "Daily ETL automation (Python, PostGIS, Argo Workflows, FME Server).",
+          "ghgsat-4":
+            "SQL performance optimization and API integration (Django, GraphQL).",
+          "ghgsat-5":
+            "Development of web tools for data consumption (ArcGIS Server, JavaScript, React).",
+          "ghgsat-6":
+            "Technical support and cross-team collaboration using Agile methodology.",
           effigis: "Geomatics Analyst, Effigis GeoSolutions (2019 - 2021)",
+          "effigis-1":
+            "Implementation of automated mapping procedures (Python, GDAL, PCI Geomatics, ArcPy).",
+          "effigis-2":
+            "Spatial analysis of urban data and integration of external sources (census, orthophotos), with chart production in Python.",
+          "effigis-3":
+            "Identification and analysis of impervious surfaces for taxation purposes.",
+          "effigis-4": "Simultaneous management of multiple projects while meeting deadlines.",
+          "effigis-5":
+            "Development of process automation tools, training colleagues in their use and providing technical support to users.",
           sentier: "Geomatics Analyst, Trans Canada Trail (2015 - 2019)",
-          "titre-competences": "Skills",
+          "sentier-1":
+            "Data collection from partners using ArcGIS Online, WebApp Builder and Survey123.",
+          "sentier-2":
+            "Data dissemination through ArcGIS Portal, ArcGIS Server and ArcGIS Online.",
+          "sentier-3": "Mapping automation (ArcPy, Esri ModelBuilder).",
+          "sentier-4":
+            "Spatial analysis and design of thematic maps (population, soils, topography).",
+          "sentier-5":
+            "Development of potential user profiles from census data (demographics, household income) to support outreach to local partners and fundraising activities across Canada.",
+          "sentier-6":
+            "Potential user analyses used to guide investments in trail sections.",
+          "sentier-7":
+            "Production of a map atlas of current and potential projects, including demographic profiles.",
+          "titre-competences": "Technical Skills",
           cdeccn: "Socioeconomic Analysis Intern, CDEC Centre-Nord (2014)",
+          "cdec-palee":
+            "Data analysis and chart production (Python) to support the drafting of local action plans for the economy and employment (PALÉE).",
+          "cdeccdnndg-1":
+            "Production of socioeconomic profiles of Montréal neighbourhoods using census data (Statistics Canada) and ISQ data: demographics, household income, employment.",
           cdeccdnndg:
             "Socioeconomic Analysis Intern, CDEC Côte-des-Neiges/Notre-Dame-de-Grâce (2013 - 2014)",
         },
@@ -282,7 +526,9 @@
       // Cliquer sur un élément du CV zoome la carte sur son emprise.
       document.querySelectorAll(".cv li[data-bbox]").forEach((li) => {
         li.classList.add("lieu");
-        li.addEventListener("click", () => {
+        li.addEventListener("click", (evenement) => {
+          // Un clic dans la boîte de détails ne relance pas le zoom.
+          if (evenement.target.closest(".details")) return;
           carte.fitBounds(lireEmprise(li), { padding: 40, maxZoom: 15 });
         });
       });

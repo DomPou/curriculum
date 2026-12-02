@@ -22,6 +22,10 @@
   --bouton-texte: black;
   --bouton-bordure: 1px solid black;
   --bouton-arrondi: 0;
+  --boite-fond: transparent;
+  --boite-bordure: 1px solid black;
+  --boite-arrondi: 0;
+  --boite-ombre: none;
 }
 
 /* Moderne (thème par défaut : s'applique aussi si aucun data-theme n'est défini) */
@@ -41,6 +45,10 @@
   --bouton-texte: white;
   --bouton-bordure: none;
   --bouton-arrondi: 999px;
+  --boite-fond: white;
+  --boite-bordure: 1px solid #e3e6eb;
+  --boite-arrondi: 8px;
+  --boite-ombre: 0 2px 8px rgb(0 0 0 / 0.06);
 }
 
 /* ==========================================================
@@ -92,9 +100,36 @@ hr {
   cursor: pointer;
 }
 
-.lieu:hover {
+/* Survol : tout l'élément s'il n'a pas de détails, sinon seulement son titre. */
+.lieu:not(:has(details)):hover,
+.lieu summary:hover {
   text-decoration: underline;
   color: var(--accent);
+}
+
+/* Liste des expériences : pas de puces, la flèche des boîtes de détails suffit. */
+.experience > ul {
+  list-style: none;
+  padding-left: 20px; /* moitié du retrait par défaut des navigateurs (40px) */
+}
+
+/* Boîte de détails d'une expérience */
+.lieu summary {
+  cursor: pointer;
+}
+
+.lieu .details {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  background: var(--boite-fond);
+  border: var(--boite-bordure);
+  border-radius: var(--boite-arrondi);
+  box-shadow: var(--boite-ombre);
+  cursor: default;
+}
+
+.lieu .details li + li {
+  margin-top: 0.35rem;
 }
 
 .outils {
